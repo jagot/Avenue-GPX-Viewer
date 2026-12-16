@@ -42,6 +42,7 @@
 		12FD1FE42478FA53002D1892 /* CoreGPX in Frameworks */ = {isa = PBXBuildFile; productRef = 12C445052478F67D00BE9465 /* CoreGPX */; };
 		12FF818424AF7D02001A2DB3 /* GPXTileServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12FF818324AF7D02001A2DB3 /* GPXTileServer.swift */; };
 		BF1E4A102972D1C300B0C294 /* AvenuePolylineRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF1E4A0F2972D1C300B0C294 /* AvenuePolylineRenderer.swift */; };
+		BF4A00012B0000010000AA01 /* HeatmapColorRamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4A00012B0000010000AA02 /* HeatmapColorRamp.swift */; };
 		BF4D8B4E2E75A16E0005B6E4 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = BF4D8B4D2E75A11C0005B6E4 /* AppIcon.icon */; };
 		BF4F5AAF22D1FBCD00C8E95A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4F5AAE22D1FBCD00C8E95A /* AppDelegate.swift */; };
 		BF4F5AB122D1FBCD00C8E95A /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4F5AB022D1FBCD00C8E95A /* ViewController.swift */; };
@@ -49,6 +50,7 @@
 		BF4F5AB522D1FBCF00C8E95A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF4F5AB422D1FBCF00C8E95A /* Assets.xcassets */; };
 		BF4F5AB822D1FBCF00C8E95A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BF4F5AB622D1FBCF00C8E95A /* Main.storyboard */; };
 		BF4F5AC422D1FBCF00C8E95A /* AvenueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4F5AC322D1FBCF00C8E95A /* AvenueTests.swift */; };
+		BF4A00012B0000010000AA03 /* HeatmapColorRampTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4A00012B0000010000AA04 /* HeatmapColorRampTests.swift */; };
 		BF5D102F2387F2C000F7D3C9 /* GPXExtentCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5D102E2387F2C000F7D3C9 /* GPXExtentCoordinates.swift */; };
 		BF626D7724CC6CBB007E2EEF /* MapCache in Frameworks */ = {isa = PBXBuildFile; productRef = BF626D7624CC6CBB007E2EEF /* MapCache */; };
 		BF63F37929718C8300255014 /* GPXRoute+MapKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE75160296829F000864EF4 /* GPXRoute+MapKit.swift */; };
@@ -137,6 +139,7 @@
 		12F930DA25886E5500501C8F /* QLMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QLMapView.swift; sourceTree = "<group>"; };
 		12FF818324AF7D02001A2DB3 /* GPXTileServer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GPXTileServer.swift; sourceTree = "<group>"; };
 		BF1E4A0F2972D1C300B0C294 /* AvenuePolylineRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvenuePolylineRenderer.swift; sourceTree = "<group>"; };
+		BF4A00012B0000010000AA02 /* HeatmapColorRamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapColorRamp.swift; sourceTree = "<group>"; };
 		BF4D8B4D2E75A11C0005B6E4 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		BF4F5AAB22D1FBCD00C8E95A /* Avenue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Avenue.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BF4F5AAE22D1FBCD00C8E95A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -148,6 +151,7 @@
 		BF4F5ABA22D1FBCF00C8E95A /* Avenue.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Avenue.entitlements; sourceTree = "<group>"; };
 		BF4F5ABF22D1FBCF00C8E95A /* AvenueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AvenueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BF4F5AC322D1FBCF00C8E95A /* AvenueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvenueTests.swift; sourceTree = "<group>"; };
+		BF4A00012B0000010000AA04 /* HeatmapColorRampTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapColorRampTests.swift; sourceTree = "<group>"; };
 		BF4F5AC522D1FBCF00C8E95A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BF5D102E2387F2C000F7D3C9 /* GPXExtentCoordinates.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GPXExtentCoordinates.swift; sourceTree = "<group>"; };
 		BF63F37E2971B5DC00255014 /* Avenue Thumbnails.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Avenue Thumbnails.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -294,6 +298,7 @@
 				1265BC6C289FCF3E0058BFDF /* DraggableImageView.swift */,
 				1265BC6E289FCFD20058BFDF /* NSImagesExtensions.swift */,
 				BF1E4A0F2972D1C300B0C294 /* AvenuePolylineRenderer.swift */,
+				BF4A00012B0000010000AA02 /* HeatmapColorRamp.swift */,
 			);
 			path = Avenue;
 			sourceTree = "<group>";
@@ -302,6 +307,7 @@
 			isa = PBXGroup;
 			children = (
 				BF4F5AC322D1FBCF00C8E95A /* AvenueTests.swift */,
+				BF4A00012B0000010000AA04 /* HeatmapColorRampTests.swift */,
 				BF4F5AC522D1FBCF00C8E95A /* Info.plist */,
 			);
 			path = AvenueTests;
@@ -519,6 +525,7 @@
 				1292DD3E289D1F7B00D42E77 /* MKSnapshotDrawer.swift in Sources */,
 				BF4F5AB122D1FBCD00C8E95A /* ViewController.swift in Sources */,
 				BF1E4A102972D1C300B0C294 /* AvenuePolylineRenderer.swift in Sources */,
+				BF4A00012B0000010000AA01 /* HeatmapColorRamp.swift in Sources */,
 				1265BC6F289FCFD20058BFDF /* NSImagesExtensions.swift in Sources */,
 				12D43C6924D090A90075B8B8 /* ElapsedTime.swift in Sources */,
 				1292DD41289D6DFF00D42E77 /* AdditionalPageSetupViewController.swift in Sources */,
@@ -548,6 +555,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BF4F5AC422D1FBCF00C8E95A /* AvenueTests.swift in Sources */,
+				BF4A00012B0000010000AA03 /* HeatmapColorRampTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
