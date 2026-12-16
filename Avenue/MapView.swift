@@ -19,6 +19,14 @@ class MapView: MKMapView {
     private var trackLength = 0.0
     private var trackDuration = 0.0
     
+    /// Line overlays of every track segment and route. Kept even while the
+    /// heatmap is shown instead of them, so they can be restored (and shown on the mini map).
+    private(set) var trackOverlays: [MKPolyline] = []
+    
+    /// Built lazily the first time heatmap mode is needed.
+    private var heatmapOverlay: HeatmapOverlay?
+    private var isBuildingHeatmap = false
+    
     func loadedGPXData(_ data: Data, _ windowCon: WindowController) {
         let indicator = NSProgressIndicator(frame: self.frame)
         let visualView = NSVisualEffectView(frame: self.frame)
@@ -102,6 +110,9 @@ class MapView: MKMapView {
         
         print("MapView: GPX Object Loaded \(root)")
         
+        trackOverlays = []
+        heatmapOverlay = nil
+        
         for waypoint in root.waypoints {
             self.addAnnotation(waypoint)
         }
@@ -109,8 +120,7 @@ class MapView: MKMapView {
         for track in root.tracks {
             for segment in track.segments {
                 let overlay = segment.overlay
-
-                self.addOverlay(overlay, level: .aboveLabels)
+                trackOverlays.append(overlay)
                 
                 for trkpt in segment.points {
                     document.extent.extendAreaToIncludeLocation(trkpt.coordinate)
@@ -120,7 +130,7 @@ class MapView: MKMapView {
         
         for route in root.routes {
             let overlay = route.overlay
-            self.addOverlay(overlay, level: .aboveLabels)
+            trackOverlays.append(overlay)
             for point in route.points {
                 document.extent.extendAreaToIncludeLocation(point.coordinate)
             }
@@ -134,6 +144,53 @@ class MapView: MKMapView {
         
         self.setRegion(document.extent.region, animated: true)
         
+        updateTrackRendering()
+    }
+    
+    /// Shows the tracks either as lines or as a heatmap, following `Preferences.heatmapEnabled`.
+    /// Also re-creates the heatmap overlay so a new renderer picks up changed settings.
+    func updateTrackRendering() {
+        if let heatmap = heatmapOverlay {
+            removeOverlay(heatmap)
+        }
+        
+        guard Preferences.shared.heatmapEnabled else {
+            showTrackLines()
+            return
+        }
+        
+        guard let heatmap = heatmapOverlay else {
+            // Keep showing lines until the index is ready.
+            showTrackLines()
+            buildHeatmapOverlay()
+            return
+        }
+        
+        removeOverlays(trackOverlays)
+        addOverlay(heatmap, level: .aboveLabels)
+    }
+    
+    private func showTrackLines() {
+        let shown = Set(overlays.compactMap { $0 as? MKPolyline }.map { ObjectIdentifier($0) })
+        for overlay in trackOverlays where !shown.contains(ObjectIdentifier(overlay)) {
+            addOverlay(overlay, level: .aboveLabels)
+        }
+    }
+    
+    private func buildHeatmapOverlay() {
+        guard !isBuildingHeatmap, let gpx = document?.gpx else { return }
+        isBuildingHeatmap = true
+        DispatchQueue.global(qos: .userInitiated).async {
+            let overlay = HeatmapOverlay(gpx: gpx)
+            DispatchQueue.main.async { [weak self] in
+                guard let self = self else { return }
+                self.isBuildingHeatmap = false
+                // The document may have been reloaded while building; only keep a result for the current one.
+                guard self.document?.gpx === gpx else { self.updateTrackRendering(); return }
+                self.heatmapOverlay = overlay
+                self.updateTrackRendering()
+            }
+        }
     }
     
     /// Enlarges `region` by `factor` and clamps it to what `MKMapView.setRegion` accepts.

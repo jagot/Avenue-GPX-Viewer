@@ -316,6 +316,7 @@ class ViewController: NSViewController, MKMapViewDelegate {
         NotificationCenter.default.addObserver(self, selector: #selector(distanceUnitDidChange(_:)), name: Notification.Name("DistanceUnitChanged"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(toggleCursorFollowerVisibility(_:)), name: Notification.Name("CursorCoordinatesSettingDidChange"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(directionalArrowsSettingSwitched(_: )), name: Notification.Name("DirectionArrowsSettingDidChange"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(heatmapSettingDidChange(_:)), name: .heatmapSettingDidChange, object: nil)
         systemAccentObserver = UserDefaults.standard.observe(\.AppleHighlightColor, options: [.initial, .new], changeHandler: { (defaults, change) in
             // update color based on highlight color. Delay required to get correct color as it may update faster before color change.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
@@ -490,10 +491,9 @@ class ViewController: NSViewController, MKMapViewDelegate {
     @objc func gpxFileFinishedLoading(_ sender: Notification) {
         skipCounter = 3 // force bound to update
         setBoundsSize(width: boxWidth, height: boxHeight)
-        for overlay in mapView.overlays {
-            if overlay is MKPolyline {
-                miniMap.addOverlay(overlay, level: .aboveLabels)
-            }
+        // Mini map always shows lines, even when the main map shows a heatmap.
+        for overlay in mapView.trackOverlays {
+            miniMap.addOverlay(overlay, level: .aboveLabels)
         }
         miniMap.addAnnotations(mapView.annotations)
     }
@@ -648,6 +648,10 @@ class ViewController: NSViewController, MKMapViewDelegate {
             return mapView.mapCacheRenderer(forOverlay: overlay)
         }
         
+        if let heatmap = overlay as? HeatmapOverlay {
+            return HeatmapRenderer(overlay: heatmap, settings: .current)
+        }
+        
         if overlay is MKPolyline {
             let pr: MKPolylineRenderer
             if Preferences.shared.showDirectionalArrows {
@@ -736,6 +740,10 @@ class ViewController: NSViewController, MKMapViewDelegate {
             pasteboard.clearContents()
             pasteboard.setString(coordinateString, forType: .string)
         }
+    }
+    
+    @objc func heatmapSettingDidChange(_ sender: Notification) {
+        mapView.updateTrackRendering()
     }
     
     @objc func directionalArrowsSettingSwitched(_ sender: Notification) {
