@@ -46,6 +46,7 @@ eventually it is developed to being more complete, and that it can be expected t
 - Display of total distance of the tracks 
 - Dark mode support
 - Minimap for easier locating in complicated tracks (can be disabled)
+- Heatmap view for dense or long-running logs (View > Heatmap, ⇧⌘H): choose colours, radius and intensity in Settings
 - Auto restore of previous settings when reopened (like chosen map source, etc)
 - Support for third-party map sources
   - Open Street Map
