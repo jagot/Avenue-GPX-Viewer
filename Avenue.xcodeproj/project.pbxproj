@@ -57,6 +57,7 @@
 		BF4A00012B0000010000AA07 /* HeatmapOverlayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4A00012B0000010000AA08 /* HeatmapOverlayTests.swift */; };
 		BF4A00012B0000010000AA0D /* HeatmapDensityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4A00012B0000010000AA0E /* HeatmapDensityTests.swift */; };
 		BF4A00012B0000010000AA0F /* HeatmapRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4A00012B0000010000AA10 /* HeatmapRendererTests.swift */; };
+		BF4A00012B0000010000AA11 /* MapViewRegionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4A00012B0000010000AA12 /* MapViewRegionTests.swift */; };
 		BF5D102F2387F2C000F7D3C9 /* GPXExtentCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5D102E2387F2C000F7D3C9 /* GPXExtentCoordinates.swift */; };
 		BF626D7724CC6CBB007E2EEF /* MapCache in Frameworks */ = {isa = PBXBuildFile; productRef = BF626D7624CC6CBB007E2EEF /* MapCache */; };
 		BF63F37929718C8300255014 /* GPXRoute+MapKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE75160296829F000864EF4 /* GPXRoute+MapKit.swift */; };
@@ -164,6 +165,7 @@
 		BF4A00012B0000010000AA08 /* HeatmapOverlayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapOverlayTests.swift; sourceTree = "<group>"; };
 		BF4A00012B0000010000AA0E /* HeatmapDensityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapDensityTests.swift; sourceTree = "<group>"; };
 		BF4A00012B0000010000AA10 /* HeatmapRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatmapRendererTests.swift; sourceTree = "<group>"; };
+		BF4A00012B0000010000AA12 /* MapViewRegionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewRegionTests.swift; sourceTree = "<group>"; };
 		BF4F5AC522D1FBCF00C8E95A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BF5D102E2387F2C000F7D3C9 /* GPXExtentCoordinates.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GPXExtentCoordinates.swift; sourceTree = "<group>"; };
 		BF63F37E2971B5DC00255014 /* Avenue Thumbnails.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Avenue Thumbnails.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -326,6 +328,7 @@
 				BF4A00012B0000010000AA08 /* HeatmapOverlayTests.swift */,
 				BF4A00012B0000010000AA0E /* HeatmapDensityTests.swift */,
 				BF4A00012B0000010000AA10 /* HeatmapRendererTests.swift */,
+				BF4A00012B0000010000AA12 /* MapViewRegionTests.swift */,
 				BF4F5AC522D1FBCF00C8E95A /* Info.plist */,
 			);
 			path = AvenueTests;
@@ -580,6 +583,7 @@
 				BF4A00012B0000010000AA07 /* HeatmapOverlayTests.swift in Sources */,
 				BF4A00012B0000010000AA0D /* HeatmapDensityTests.swift in Sources */,
 				BF4A00012B0000010000AA0F /* HeatmapRendererTests.swift in Sources */,
+				BF4A00012B0000010000AA11 /* MapViewRegionTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

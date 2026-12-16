@@ -130,11 +130,29 @@ class MapView: MKMapView {
             document.extent.extendAreaToIncludeLocation(waypoint.coordinate)
         }
         // reduce region span being too close to bounds of view
-        document.extent.region.span.latitudeDelta *= 1.25
-        document.extent.region.span.longitudeDelta *= 1.25
+        document.extent.region = MapView.paddedRegion(document.extent.region, factor: 1.25)
         
         self.setRegion(document.extent.region, animated: true)
         
+    }
+    
+    /// Enlarges `region` by `factor` and clamps it to what `MKMapView.setRegion` accepts.
+    /// MapKit raises an exception for spans beyond 180° x 360°, non-finite values or an
+    /// out-of-range centre, which a track spanning (almost) the whole world would otherwise cause.
+    static func paddedRegion(_ region: MKCoordinateRegion, factor: Double) -> MKCoordinateRegion {
+        func clamp(_ value: Double, _ limit: Double) -> Double {
+            guard value.isFinite else { return limit }
+            return min(max(value, 0), limit)
+        }
+        func clampCenter(_ value: Double, _ limit: Double) -> Double {
+            guard value.isFinite else { return 0 }
+            return min(max(value, -limit), limit)
+        }
+        return MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: clampCenter(region.center.latitude, 90),
+                                           longitude: clampCenter(region.center.longitude, 180)),
+            span: MKCoordinateSpan(latitudeDelta: clamp(region.span.latitudeDelta * factor, 180),
+                                   longitudeDelta: clamp(region.span.longitudeDelta * factor, 360)))
     }
     
     /// Sets all user interactable UI enabledness based on state parameter.
