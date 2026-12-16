@@ -21,6 +21,9 @@ class PreferenceViewController: NSViewController {
     @IBOutlet weak var showTrackOrRouteInfo: NSButton!
     @IBOutlet weak var showPathDirectionalArrows: NSButton!
     
+    /// Heatmap controls, created in code.
+    private(set) var heatmapBox: HeatmapPreferencesBox?
+    
     /// Global Preferences
     var preferences : Preferences = Preferences.shared
     
@@ -59,6 +62,36 @@ class PreferenceViewController: NSViewController {
         showTrackOrRouteInfo.isEnabled = preferences.showCursorCoordinates
         
         showPathDirectionalArrows.state = preferences.showDirectionalArrows ? .on : .off
+        
+        installHeatmapSection()
+    }
+    
+    /// Adds the code-built heatmap box between the settings box above and the footer
+    /// text of the storyboard layout, and makes the window tall enough for it.
+    private func installHeatmapSection() {
+        // The footer's top is pinned to the bottom of the lowest storyboard box.
+        guard let footerAnchor = view.constraints.first(where: {
+                  $0.firstAttribute == .top && $0.secondAttribute == .bottom
+                      && $0.firstItem is NSTextField && $0.secondItem is NSBox }),
+              let footer = footerAnchor.firstItem as? NSView,
+              let boxAbove = footerAnchor.secondItem as? NSView else {
+            assertionFailure("Preferences layout changed: cannot place the heatmap section")
+            return
+        }
+        let box = HeatmapPreferencesBox(preferences: preferences)
+        heatmapBox = box
+        view.addSubview(box)
+        footerAnchor.isActive = false
+        NSLayoutConstraint.activate([
+            box.topAnchor.constraint(equalTo: boxAbove.bottomAnchor, constant: 6),
+            box.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            view.trailingAnchor.constraint(equalTo: box.trailingAnchor, constant: 20),
+            footer.topAnchor.constraint(equalTo: box.bottomAnchor, constant: footerAnchor.constant),
+        ])
+        view.layoutSubtreeIfNeeded()
+        let size = NSSize(width: view.frame.width, height: view.frame.height + box.fittingSize.height + 6)
+        view.setFrameSize(size)
+        preferredContentSize = size
     }
     
     override func viewDidAppear() {
