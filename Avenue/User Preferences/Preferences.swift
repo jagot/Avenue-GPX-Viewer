@@ -28,6 +28,19 @@ let kDefaultsDistanceUnitType: String = "DistanceUnitType"
 
 let kDefaultsShowDirectionalArrows: String = "ShowDirectionalArrows"
 
+let kDefaultsHeatmapEnabled: String = "HeatmapEnabled"
+
+let kDefaultsHeatmapRamp: String = "HeatmapRamp"
+
+let kDefaultsHeatmapRadius: String = "HeatmapRadius"
+
+let kDefaultsHeatmapIntensity: String = "HeatmapIntensity"
+
+extension Notification.Name {
+    /// Posted whenever any heatmap preference changes.
+    static let heatmapSettingDidChange = Notification.Name("HeatmapSettingDidChange")
+}
+
 /// A class to handle app preferences in one single place.
 /// When the app starts for the first time the following preferences are set:
 ///
@@ -53,6 +66,10 @@ class Preferences: NSObject {
     private var _showDirectionalArrows: Bool = false
     private var _defaultMapTile: Int = 0
     private var _distanceUnitType: Int = 0
+    private var _heatmapEnabled: Bool = false
+    private var _heatmapRamp: Int = 0
+    private var _heatmapRadius: Double = 8
+    private var _heatmapIntensity: Double = 0.5
     
     /// UserDefaults.standard shortcut
     private let defaults = UserDefaults.standard
@@ -95,6 +112,22 @@ class Preferences: NSObject {
         
         if let distanceUnitType = defaults.object(forKey: kDefaultsDistanceUnitType) as? Int {
             _distanceUnitType = distanceUnitType
+        }
+        
+        if let heatmapEnabled = defaults.object(forKey: kDefaultsHeatmapEnabled) as? Bool {
+            _heatmapEnabled = heatmapEnabled
+        }
+        
+        if let heatmapRamp = defaults.object(forKey: kDefaultsHeatmapRamp) as? Int {
+            _heatmapRamp = heatmapRamp
+        }
+        
+        if let heatmapRadius = defaults.object(forKey: kDefaultsHeatmapRadius) as? Double {
+            _heatmapRadius = min(max(heatmapRadius, 1), 50)
+        }
+        
+        if let heatmapIntensity = defaults.object(forKey: kDefaultsHeatmapIntensity) as? Double {
+            _heatmapIntensity = min(max(heatmapIntensity, 0), 1)
         }
     }
     
@@ -197,6 +230,46 @@ class Preferences: NSObject {
         set {
             _showDirectionalArrows = newValue
             defaults.set(newValue, forKey: kDefaultsShowDirectionalArrows)
+        }
+    }
+    
+    /// Whether tracks are drawn as a density heatmap instead of lines.
+    var heatmapEnabled: Bool {
+        get { return _heatmapEnabled }
+        set {
+            _heatmapEnabled = newValue
+            defaults.set(newValue, forKey: kDefaultsHeatmapEnabled)
+            NotificationCenter.default.post(name: .heatmapSettingDidChange, object: nil)
+        }
+    }
+    
+    /// Raw index of the selected heatmap colour ramp.
+    var heatmapRampIndex: Int {
+        get { return _heatmapRamp }
+        set {
+            _heatmapRamp = newValue
+            defaults.set(newValue, forKey: kDefaultsHeatmapRamp)
+            NotificationCenter.default.post(name: .heatmapSettingDidChange, object: nil)
+        }
+    }
+    
+    /// Heatmap point radius in screen points, 1...50.
+    var heatmapRadius: Double {
+        get { return _heatmapRadius }
+        set {
+            _heatmapRadius = min(max(newValue, 1), 50)
+            defaults.set(_heatmapRadius, forKey: kDefaultsHeatmapRadius)
+            NotificationCenter.default.post(name: .heatmapSettingDidChange, object: nil)
+        }
+    }
+    
+    /// Heatmap intensity (opacity/gain), 0...1.
+    var heatmapIntensity: Double {
+        get { return _heatmapIntensity }
+        set {
+            _heatmapIntensity = min(max(newValue, 0), 1)
+            defaults.set(_heatmapIntensity, forKey: kDefaultsHeatmapIntensity)
+            NotificationCenter.default.post(name: .heatmapSettingDidChange, object: nil)
         }
     }
     
