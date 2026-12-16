@@ -70,6 +70,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
     
     
+    /// View > Heatmap: switches between track lines and the heatmap in every open window.
+    @IBAction func toggleHeatmapClicked(_ sender: Any?) {
+        Preferences.shared.heatmapEnabled.toggle()
+    }
+    
+    /// Keeps the checkmark of View > Heatmap in sync with the preference.
+    @objc func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        if menuItem.action == #selector(toggleHeatmapClicked(_:)) {
+            menuItem.state = Preferences.shared.heatmapEnabled ? .on : .off
+        }
+        return true
+    }
+    
     func switchTitle(_ state: Bool) {
         if state {
             //show mini map, meaning mini map is HIDDEN

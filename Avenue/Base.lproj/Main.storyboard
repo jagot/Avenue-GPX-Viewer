@@ -442,6 +442,12 @@
                                                 <action selector="hideMiniMapClicked:" target="Voe-Tx-rLC" id="jTE-eW-zQH"/>
                                             </connections>
                                         </menuItem>
+                                        <menuItem title="Heatmap" keyEquivalent="H" id="hM1-aP-t01">
+                                            <modifierMask key="keyEquivalentModifierMask" shift="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="toggleHeatmapClicked:" target="Voe-Tx-rLC" id="hM2-aP-t02"/>
+                                            </connections>
+                                        </menuItem>
                                         <menuItem isSeparatorItem="YES" id="Rv7-o4-b2m"/>
                                         <menuItem title="Enter Full Screen" keyEquivalent="f" id="4J7-dP-txa">
                                             <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
