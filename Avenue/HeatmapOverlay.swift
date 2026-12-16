@@ -95,24 +95,91 @@ class HeatmapOverlay: NSObject, MKOverlay {
         super.init()
     }
 
-    /// Collects the track points of all segments and the points of all routes.
-    /// Points without both coordinates are skipped. Waypoints are not included.
-    convenience init(gpx: GPXRoot) {
-        var points: [MKMapPoint] = []
-        func append(_ lat: Double?, _ lon: Double?) {
-            guard let lat = lat, let lon = lon,
-                  CLLocationCoordinate2DIsValid(CLLocationCoordinate2D(latitude: lat, longitude: lon)) else { return }
-            points.append(MKMapPoint(CLLocationCoordinate2D(latitude: lat, longitude: lon)))
+    /// How fixes of one segment are joined so sparse logging draws a continuous trail.
+    struct Interpolation: Equatable {
+        /// Pairs of consecutive fixes further apart than this are not joined
+        /// (flights, tunnels, a phone that was off), in meters.
+        var maxGapMeters: Double = 200
+        /// Spacing of the points inserted between two fixes, in meters.
+        var spacingMeters: Double = 3
+        /// Upper bound for the total number of points; the spacing grows to respect it.
+        var maxPoints: Int = 4_000_000
+
+        static let standard = Interpolation()
+    }
+
+    /// Returns all `segments` flattened, with extra points inserted between consecutive
+    /// fixes of the same segment. Original points are always kept, in order.
+    /// Gaps up to `spacingMeters` and beyond `maxGapMeters` are left alone, and
+    /// separate segments are never joined.
+    static func interpolated(_ segments: [[MKMapPoint]], _ options: Interpolation) -> [MKMapPoint] {
+        let original = segments.reduce(0) { $0 + $1.count }
+        guard options.spacingMeters > 0 else { return segments.flatMap { $0 } }
+
+        // Estimate how many points we would add, and widen the spacing if over budget.
+        var spacing = options.spacingMeters
+        var length = 0.0
+        for seg in segments where seg.count > 1 {
+            for i in 1..<seg.count {
+                let d = seg[i - 1].distance(to: seg[i])
+                if d > spacing && d <= options.maxGapMeters { length += d }
+            }
         }
+        let budget = max(options.maxPoints - original, 0)
+        if length / spacing > Double(budget) {
+            spacing = budget > 0 ? length / Double(budget) : .infinity
+        }
+
+        var out: [MKMapPoint] = []
+        out.reserveCapacity(original + Int(min(length / spacing, Double(budget))))
+        for seg in segments {
+            guard var previous = seg.first else { continue }
+            out.append(previous)
+            for p in seg.dropFirst() {
+                let d = previous.distance(to: p)
+                if d > spacing && d <= options.maxGapMeters {
+                    let interior = Int((d / spacing).rounded(.up)) - 1
+                    for k in 1...interior {
+                        let t = Double(k) / Double(interior + 1)
+                        out.append(MKMapPoint(x: previous.x + (p.x - previous.x) * t,
+                                              y: previous.y + (p.y - previous.y) * t))
+                    }
+                }
+                out.append(p)
+                previous = p
+            }
+        }
+        return out
+    }
+
+    /// Collects the track points of each segment and the points of each route, joining
+    /// consecutive fixes as described by `interpolation` (`nil` keeps only the raw fixes).
+    /// Points without both coordinates are skipped. Waypoints are not included.
+    convenience init(gpx: GPXRoot, interpolation: Interpolation? = .standard) {
+        func points(_ source: [(Double?, Double?)]) -> [MKMapPoint] {
+            var result: [MKMapPoint] = []
+            result.reserveCapacity(source.count)
+            for (lat, lon) in source {
+                guard let lat = lat, let lon = lon else { continue }
+                let c = CLLocationCoordinate2D(latitude: lat, longitude: lon)
+                if CLLocationCoordinate2DIsValid(c) { result.append(MKMapPoint(c)) }
+            }
+            return result
+        }
+        var segments: [[MKMapPoint]] = []
         for track in gpx.tracks {
             for segment in track.segments {
-                for p in segment.points { append(p.latitude, p.longitude) }
+                segments.append(points(segment.points.map { ($0.latitude, $0.longitude) }))
             }
         }
         for route in gpx.routes {
-            for p in route.points { append(p.latitude, p.longitude) }
+            segments.append(points(route.points.map { ($0.latitude, $0.longitude) }))
         }
-        self.init(points: points)
+        if let interpolation = interpolation {
+            self.init(points: Self.interpolated(segments, interpolation))
+        } else {
+            self.init(points: segments.flatMap { $0 })
+        }
     }
 
     /// Calls `body` once for every point in the overlay, in index order.
