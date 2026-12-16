@@ -115,6 +115,11 @@ class HeatmapOverlay: NSObject, MKOverlay {
         self.init(points: points)
     }
 
+    /// Calls `body` once for every point in the overlay, in index order.
+    func forEachPoint(_ body: (MKMapPoint) -> Void) {
+        for p in sortedPoints { body(p) }
+    }
+
     /// Calls `body` once for every point inside `rect` (min edges inclusive,
     /// max edges exclusive).
     func forEachPoint(in rect: MKMapRect, _ body: (MKMapPoint) -> Void) {
